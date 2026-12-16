@@ -127,6 +127,37 @@ export function BlogPostContent({ post }: BlogPostContentProps) {
         className="my-8"
       />
 
+            {/* Passive lead CTA */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        className="mt-12 rounded-2xl border border-accent/20 bg-accent/5 p-8 text-center"
+      >
+        <h2 className="text-xl font-bold text-foreground mb-2">
+          Need a Flutter app, Next.js platform, or automation like this built
+          for your business?
+        </h2>
+        <p className="text-sm text-muted leading-relaxed mb-6 max-w-xl mx-auto">
+          I&apos;m Rajesh Biswas, a Full-Stack, Mobile &amp; Cloud Systems
+          Developer. See my work or get in touch about your project.
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="https://rajeshbiswas.me"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-accent to-accent-secondary text-white text-sm font-semibold hover:shadow-lg hover:shadow-accent/25 transition-all"
+          >
+            See my work
+          </a>
+          <a
+            href="mailto:contact@dailydeveloperinsights.tech"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-border text-sm font-medium text-muted hover:text-accent hover:border-accent/30 transition-all"
+          >
+            contact@dailydeveloperinsights.tech
+          </a>
+        </div>
+      </motion.div>
+
       {/* Bottom navigation */}
       <motion.div
         initial={{ opacity: 0 }}
