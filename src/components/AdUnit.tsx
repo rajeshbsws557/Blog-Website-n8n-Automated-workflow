@@ -21,34 +21,10 @@ export function AdUnit({
   const { hasConsented, isLoaded } = useCookieConsent();
   const adRef = useRef<HTMLModElement>(null);
 
-  // Don't render if user hasn't loaded consent state yet
-  if (!isLoaded) {
-    return null;
-  }
-
-  // Don't render if user hasn't consented to advertising
-  if (!hasConsented("advertising")) {
-    return (
-      <div className={`bg-muted/10 rounded-lg border border-dashed border-border/50 flex items-center justify-center min-h-[100px] ${className}`}>
-        <p className="text-xs text-muted/60 text-center px-4">
-          Advertising is disabled. Enable in cookie settings to support our site.
-        </p>
-      </div>
-    );
-  }
-
-  // Placeholder slot - show placeholder instead of actual ad
-  if (slot.startsWith("YOUR_") || slot === "") {
-    return (
-      <div className={`bg-accent/5 rounded-lg border border-dashed border-accent/30 flex items-center justify-center min-h-[100px] p-4 ${className}`}>
-        <div className="text-center">
-          <p className="text-xs font-medium text-accent/80 mb-1">Ad Placeholder</p>
-          <p className="text-[10px] text-muted/60">Slot: {slot}</p>
-          <p className="text-[10px] text-muted/50 mt-1">Replace with your AdSense ad slot ID</p>
-        </div>
-      </div>
-    );
-  }
+  // Placeholder slot IDs (no real AdSense account yet): render nothing,
+  // so readers never see empty dashed ad boxes.
+  const isPlaceholder =
+    !slot || slot.includes("YOUR_") || slot.includes("XXXX") || slot.includes("placeholder");
 
   useEffect(() => {
     // Initialize AdSense ad
@@ -60,6 +36,10 @@ export function AdUnit({
       }
     }
   }, []);
+
+  if (!isLoaded || isPlaceholder || !hasConsented("advertising")) {
+    return null;
+  }
 
   return (
     <div className={className}>
