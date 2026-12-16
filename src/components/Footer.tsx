@@ -49,10 +49,9 @@ export function Footer() {
           {/* Brand */}
           <div>
             <Link href="/" className="flex items-center gap-2 mb-3">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-accent to-accent-secondary flex items-center justify-center">
-                <span className="text-white font-bold text-sm">D</span>
-              </div>
-              <span className="text-lg font-bold gradient-text">Daily Developer Insights</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo.png" alt="Daily Developer Insights logo" className="w-8 h-8 rounded-lg shrink-0" />
+              <span className="text-lg font-bold gradient-text whitespace-nowrap">Daily Developer Insights</span>
             </Link>
             <p className="text-muted text-sm leading-relaxed">
               Cutting-edge insights on AI, Machine Learning, and emerging
