@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { BlogPostContent } from "@/components/BlogPostContent";
 
-const SITE_URL = "https://dailydeveloperinsights.tech";
+const SITE_URL = "https://www.dailydeveloperinsights.tech";
 
 interface Props {
   params: Promise<{ slug: string }>;
