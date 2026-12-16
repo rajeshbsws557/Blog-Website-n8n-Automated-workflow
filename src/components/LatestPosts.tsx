@@ -14,6 +14,9 @@ export function LatestPosts({ posts }: LatestPostsProps) {
 
   const [featured, ...rest] = posts;
 
+  const isNew = (dateStr: string | null) =>
+    !!dateStr && Date.now() - new Date(dateStr).getTime() <= 14 * 24 * 60 * 60 * 1000;
+
   const formattedDate = (dateStr: string | null) =>
     dateStr
       ? new Date(dateStr).toLocaleDateString("en-US", {
@@ -82,7 +85,7 @@ export function LatestPosts({ posts }: LatestPostsProps) {
                     {formattedDate(featured.published_at)}
                   </span>
                 </div>
-                <h3 className="text-xl md:text-2xl lg:text-3xl font-bold text-white mb-2 line-clamp-2 group-hover:text-accent-light transition-colors">
+                <h3 className="text-xl md:text-2xl lg:text-3xl font-bold text-white mb-2 line-clamp-3 group-hover:text-accent-light transition-colors">
                   {featured.title}
                 </h3>
                 {featured.meta_description && (
@@ -131,16 +134,23 @@ export function LatestPosts({ posts }: LatestPostsProps) {
                     {/* Content */}
                     <div className="absolute bottom-0 left-0 right-0 p-5">
                       <div className="flex items-center gap-2 mb-2">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-accent-secondary/90 text-white">
-                          New
-                        </span>
+                        {isNew(post.published_at) && (
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-accent-secondary/90 text-white">
+                            New
+                          </span>
+                        )}
                         <span className="text-xs text-white/70">
                           {formattedDate(post.published_at)}
                         </span>
                       </div>
-                      <h3 className="text-base md:text-lg font-bold text-white line-clamp-2 group-hover:text-accent-light transition-colors">
+                      <h3 className="text-base md:text-lg font-bold text-white line-clamp-3 group-hover:text-accent-light transition-colors">
                         {post.title}
                       </h3>
+                      {post.meta_description && (
+                        <p className="text-xs md:text-sm text-white/70 line-clamp-2 mt-1">
+                          {post.meta_description}
+                        </p>
+                      )}
                     </div>
                   </div>
                 </Link>
