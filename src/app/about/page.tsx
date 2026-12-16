@@ -15,8 +15,14 @@ function OrganizationJsonLd() {
     url: SITE_URL,
     logo: `${SITE_URL}/logo.png`,
     sameAs: [
-      "https://twitter.com/dailydevinsights",
+      "https://rajeshbiswas.me",
+      "https://github.com/rajeshbsws557",
     ],
+    founder: {
+      "@type": "Person",
+      name: "Rajesh Biswas",
+      url: "https://rajeshbiswas.me",
+    },
     contactPoint: {
       "@type": "ContactPoint",
       email: "contact@dailydeveloperinsights.tech",
@@ -44,28 +50,28 @@ const fadeUp = {
 
 const VALUES = [
   {
-    icon: "🔬",
-    title: "Data-Driven Research",
+    icon: "🛠️",
+    title: "Built, Not Just Reported",
     description:
-      "Every article is grounded in verifiable data, peer-reviewed research, and real-world benchmarks — never hype.",
+      "Posts come from real projects I build and maintain — Flutter apps, Next.js platforms, Supabase backends, and n8n automations — with the mistakes and fixes included.",
   },
   {
     icon: "🧠",
-    title: "Deep Technical Expertise",
+    title: "First-Hand Experience",
     description:
-      "Written by engineers who build production AI/ML systems, our content goes beyond surface-level summaries.",
+      "I write about what I actually use day to day as Head of IT at Bosmogram and BU ISSF and founder of TrickApps, not surface-level summaries of other people's work.",
   },
   {
     icon: "🌍",
-    title: "Industry-Wide Perspective",
+    title: "Full-Stack Perspective",
     description:
-      "We cover the full technology stack — from low-level ML infrastructure to cloud-native DevOps and modern web frameworks.",
+      "From mobile apps with Flutter and Dart to web platforms, cloud infrastructure, and automation — the whole stack, from one developer's desk in Barishal, Bangladesh.",
   },
   {
     icon: "🎯",
     title: "Actionable Insights",
     description:
-      "Readers walk away with practical knowledge they can apply to their own projects, teams, and careers.",
+      "Practical tutorials and build logs you can apply to your own projects, with code and examples from real builds.",
   },
 ];
 
@@ -82,15 +88,15 @@ export default function AboutPage() {
         className="text-center mb-16"
       >
         <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-accent/10 text-accent border border-accent/20 mb-6">
-          About Us
+          About
         </span>
         <h1 className="text-4xl sm:text-5xl font-extrabold gradient-text mb-6">
           Daily Developer Insights
         </h1>
         <p className="text-lg text-muted max-w-2xl mx-auto leading-relaxed">
-          Your trusted source for cutting-edge, data-driven insights into
-          Artificial Intelligence, software engineering, and the future of
-          Information Technology.
+          Practical tutorials and build logs from Rajesh Biswas, a
+          Full-Stack, Mobile &amp; Cloud Systems Developer in Barishal,
+          Bangladesh.
         </p>
       </motion.div>
 
@@ -103,28 +109,26 @@ export default function AboutPage() {
       >
         <div className="rounded-2xl border border-border/50 bg-card/50 p-8 sm:p-10">
           <h2 className="text-2xl font-bold text-foreground mb-4">
-            Our Mission
+            Why This Blog Exists
           </h2>
           <div className="space-y-4 text-muted leading-relaxed">
             <p>
-              At <strong className="text-foreground">Daily Developer Insights</strong>, we
-              believe that staying informed is the first step to building the
-              future. The AI and IT landscape evolves at an extraordinary pace —
-              new models, frameworks, and paradigms emerge weekly. Our mission is
-              to distil that complexity into clear, authoritative, and
-              actionable content that empowers developers, engineers, and
-              technology leaders to make better decisions.
+              I&apos;m <strong className="text-foreground">Rajesh Biswas</strong>, a
+              third-year Computer Science and Engineering student at the
+              University of Barishal, Head of IT at Bosmogram and at BU ISSF,
+              and the founder of TrickApps. Daily Developer Insights is where
+              I share my work in the open: what I build, what breaks, and how
+              I fix it.
             </p>
             <p>
-              We publish in-depth articles, tutorials, and analysis pieces
-              covering topics such as <strong className="text-foreground">Artificial Intelligence</strong>,{" "}
-              <strong className="text-foreground">Machine Learning</strong>,{" "}
-              <strong className="text-foreground">Deep Learning</strong>,{" "}
-              <strong className="text-foreground">Cloud Computing</strong>,{" "}
-              <strong className="text-foreground">DevOps</strong>, and{" "}
-              <strong className="text-foreground">Modern Web Development</strong>. Every piece
-              is rigorously researched, technically accurate, and written with
-              the working professional in mind.
+              Expect tutorials and build logs covering{" "}
+              <strong className="text-foreground">Flutter and Dart</strong>,{" "}
+              <strong className="text-foreground">Next.js</strong>,{" "}
+              <strong className="text-foreground">Supabase and PostgreSQL</strong>,{" "}
+              <strong className="text-foreground">Firebase</strong>,{" "}
+              <strong className="text-foreground">cloud infrastructure</strong>, and{" "}
+              <strong className="text-foreground">n8n automation</strong> — the tools I use to
+              ship real software for real organisations while studying.
             </p>
           </div>
         </div>
@@ -137,7 +141,7 @@ export default function AboutPage() {
         className="mb-16"
       >
         <h2 className="text-2xl font-bold text-foreground mb-8 text-center">
-          What Sets Us Apart
+          How I Work
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {VALUES.map((value, i) => (
@@ -168,22 +172,24 @@ export default function AboutPage() {
       >
         <div className="rounded-2xl border border-border/50 bg-card/50 p-8 sm:p-10">
           <h2 className="text-2xl font-bold text-foreground mb-4">
-            Experience &amp; Expertise
+            About the Author
           </h2>
           <div className="space-y-4 text-muted leading-relaxed">
             <p>
-              Our editorial team comprises seasoned software engineers, machine
-              learning practitioners, and cloud architects with years of
-              hands-on experience building production-grade systems. We draw on
-              direct, first-hand experience deploying large-scale AI models,
-              architecting distributed infrastructure, and shipping software
-              used by millions.
+              I build cross-platform mobile apps with Flutter, web platforms
+              and admin dashboards with Next.js, and backend systems with
+              Supabase, PostgreSQL, and Firebase, plus the cloud
+              infrastructure and automation that keeps them running. If a
+              post describes a project, it is a project I built or worked
+              on. If a tool is recommended, it is a tool I use.
             </p>
             <p>
-              This depth of experience ensures that every article published on
-              Daily Developer Insights is not just theoretically sound, but
-              practically relevant. We don&apos;t just report on technology — we
-              build with it every day.
+              <strong className="text-foreground">Editorial policy:</strong> posts are
+              written from first-hand building experience. AI tools may assist
+              with drafting, editing, and images; topics, claims, and final
+              text are reviewed by me before publishing. Errors are corrected
+              openly, and material updates are noted on the article. No
+              fabricated author personas, credentials, or anecdotes — ever.
             </p>
           </div>
         </div>
@@ -200,9 +206,16 @@ export default function AboutPage() {
             Get in Touch
           </h2>
           <p className="text-muted leading-relaxed mb-6 max-w-xl mx-auto">
-            Have a question, feedback, or a collaboration idea? We&apos;d love to
-            hear from you. Reach out and our team will get back to you as soon
-            as possible.
+            Have a question, feedback, or a project in mind? I&apos;d love to
+            hear from you. Reach out and I&apos;ll get back to you as soon as I
+            can. You can also see more of my work at{" "}
+            <a
+              href="https://rajeshbiswas.me"
+              className="text-accent hover:underline"
+            >
+              rajeshbiswas.me
+            </a>
+            .
           </p>
           <a
             href="mailto:contact@dailydeveloperinsights.tech"
