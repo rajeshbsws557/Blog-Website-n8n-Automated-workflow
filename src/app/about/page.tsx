@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const SITE_URL = "https://dailydeveloperinsights.tech";
+const SITE_URL = "https://www.dailydeveloperinsights.tech";
 
 // Organization JSON-LD schema for E-E-A-T and AdSense
 function OrganizationJsonLd() {
