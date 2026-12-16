@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { BlogListingClient } from "@/components/BlogListingClient";
 
-const SITE_URL = "https://dailydeveloperinsights.tech";
+const SITE_URL = "https://www.dailydeveloperinsights.tech";
 
 export const revalidate = 300; // ISR every 5 min
 
