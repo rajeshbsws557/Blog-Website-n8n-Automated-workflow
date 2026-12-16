@@ -25,11 +25,11 @@ const SITE_URL = "https://www.dailydeveloperinsights.tech";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Daily Developer Insights — AI & IT Technology Blog",
+    default: "Daily Developer Insights — Practical Developer Tutorials",
     template: "%s | Daily Developer Insights",
   },
   description:
-    "Cutting-edge insights on Artificial Intelligence, Machine Learning, and emerging IT technologies.",
+    "Practical developer tutorials with code, tips and tricks, and common pitfalls — Flutter, Next.js, Supabase, Firebase, n8n automation, and cloud. By Rajesh Biswas.",
   keywords: [
     "AI",
     "machine learning",
@@ -42,8 +42,8 @@ export const metadata: Metadata = {
     "DevOps",
     "web development",
   ],
-  authors: [{ name: "Daily Developer Insights" }],
-  creator: "Daily Developer Insights",
+  authors: [{ name: "Rajesh Biswas", url: "https://rajeshbiswas.me" }],
+  creator: "Rajesh Biswas",
   publisher: "Daily Developer Insights",
   formatDetection: {
     email: false,
@@ -57,15 +57,17 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: SITE_URL,
     siteName: "Daily Developer Insights",
-    title: "Daily Developer Insights — AI & IT Technology Blog",
+    title: "Daily Developer Insights — Practical Developer Tutorials",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Daily Developer Insights" }],
     description:
-      "Cutting-edge insights on Artificial Intelligence, Machine Learning, and emerging IT technologies.",
+      "Practical developer tutorials with code, tips and tricks, and common pitfalls — Flutter, Next.js, Supabase, Firebase, n8n automation, and cloud. By Rajesh Biswas.",
   },
   twitter: {
     card: "summary_large_image",
+    images: ["/og-image.png"],
     title: "Daily Developer Insights — AI & IT Technology Blog",
     description:
-      "Cutting-edge insights on Artificial Intelligence, Machine Learning, and emerging IT technologies.",
+      "Practical developer tutorials with code, tips and tricks, and common pitfalls — Flutter, Next.js, Supabase, Firebase, n8n automation, and cloud. By Rajesh Biswas.",
   },
   robots: {
     index: true,
