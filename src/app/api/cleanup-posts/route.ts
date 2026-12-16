@@ -197,5 +197,19 @@ export async function POST(request: NextRequest) {
     });
   }
 
+  if (mode === "set-image") {
+    const slug = String(body.slug || "");
+    const b64 = String(body.imageBase64 || "");
+    if (!slug || !b64) return NextResponse.json({ error: "slug and imageBase64 required" }, { status: 400 });
+    const bytes = Buffer.from(b64, "base64");
+    const path = `${slug}.webp`;
+    const { error: upErr } = await supabase.storage.from("blog-images").upload(path, bytes, { contentType: "image/webp", upsert: true });
+    if (upErr) return NextResponse.json({ error: upErr.message }, { status: 500 });
+    const { data: pub } = supabase.storage.from("blog-images").getPublicUrl(path);
+    const { error: dbErr } = await supabase.from("posts").update({ image_url: pub.publicUrl }).eq("slug", slug);
+    if (dbErr) return NextResponse.json({ error: dbErr.message }, { status: 500 });
+    return NextResponse.json({ ok: true, slug, url: pub.publicUrl });
+  }
+
   return NextResponse.json({ error: "Unknown mode" }, { status: 400 });
 }
