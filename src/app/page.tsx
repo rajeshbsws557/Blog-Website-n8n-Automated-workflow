@@ -32,11 +32,10 @@ export default async function HomePage({
   // Single query: fetch enough posts for both LatestPosts (3) and the paginated feed.
   // On page 1, the latest 3 are shown in the featured section too, so we fetch
   // max(3, POSTS_PER_PAGE) + offset in one go to avoid a second round-trip.
-  const from = (page - 1) * POSTS_PER_PAGE;
-  const to = from + POSTS_PER_PAGE - 1;
-
-  // For page 1, also ensure we cover the 3 latest posts
-  const fetchTo = page === 1 ? Math.max(to, 2) : to;
+  // Page 1 shows the 3 latest posts in the featured section, so the feed
+  // starts after them (no duplicated articles). Later pages shift by 3 too.
+  const from = page === 1 ? 0 : (page - 1) * POSTS_PER_PAGE + 3;
+  const fetchTo = page === 1 ? 3 + POSTS_PER_PAGE - 1 : from + POSTS_PER_PAGE - 1;
 
   const { data: allPosts, count } = await supabase
     .from("posts")
@@ -46,8 +45,11 @@ export default async function HomePage({
     .range(from, fetchTo);
 
   const latestPosts = page === 1 ? (allPosts || []).slice(0, 3) : [];
-  const posts = (allPosts || []).slice(0, POSTS_PER_PAGE);
-  const totalPages = Math.ceil((count || 0) / POSTS_PER_PAGE);
+  const posts =
+    page === 1
+      ? (allPosts || []).slice(3, 3 + POSTS_PER_PAGE)
+      : (allPosts || []).slice(0, POSTS_PER_PAGE);
+  const totalPages = Math.max(1, Math.ceil(((count || 0) - 3) / POSTS_PER_PAGE));
 
   return (
     <>
