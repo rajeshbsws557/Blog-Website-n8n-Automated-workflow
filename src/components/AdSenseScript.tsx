@@ -10,6 +10,11 @@ interface AdSenseScriptProps {
 export function AdSenseScript({ publisherId }: AdSenseScriptProps) {
   const { hasConsented } = useCookieConsent();
 
+  // Placeholder publisher ID (no real AdSense account yet): load nothing.
+  if (!publisherId || publisherId.includes("XXXX") || publisherId.includes("placeholder")) {
+    return null;
+  }
+
   // Only load AdSense if user has consented to advertising cookies
   if (!hasConsented("advertising")) {
     return null;
