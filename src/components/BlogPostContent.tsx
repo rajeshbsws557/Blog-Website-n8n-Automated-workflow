@@ -66,10 +66,29 @@ export function BlogPostContent({ post }: BlogPostContentProps) {
         </h1>
 
         {post.meta_description && (
-          <p className="text-lg text-muted mb-8 leading-relaxed">
+          <p className="text-lg text-muted mb-6 leading-relaxed">
             {post.meta_description}
           </p>
         )}
+
+        <div className="flex items-center gap-3 mb-8">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo.png"
+            alt=""
+            className="w-10 h-10 rounded-full border border-border/50"
+          />
+          <div>
+            <p className="text-sm font-semibold text-foreground">
+              Rajesh Biswas
+            </p>
+            <p className="text-xs text-muted">
+              Full-Stack, Mobile &amp; Cloud Systems Developer
+              {formattedDate && <> · {formattedDate}</>} · {readingTime} min
+              read
+            </p>
+          </div>
+        </div>
       </motion.header>
 
       {/* Featured Image */}
