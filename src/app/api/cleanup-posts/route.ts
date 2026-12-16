@@ -97,6 +97,8 @@ export async function POST(request: NextRequest) {
       duplicateHeroImages: dupImages,
       markdownImages: mdImgCount,
       sampleTitles: posts.slice(0, 5).map((p) => p.title),
+      termCounts: Object.fromEntries(["Avi","Kravitz","OSCP","DevSecOps","Stripe","unicorn","Author Bio","About the author","Rajesh"].map(t=>[t,posts.filter(p=>(p.content_markdown||"").toLowerCase().includes(t.toLowerCase())).length])),
+      tails: posts.slice(0,3).map(p=>(p.content_markdown||"").slice(-500)),
     });
   }
 
