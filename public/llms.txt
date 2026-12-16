@@ -1,0 +1,14 @@
+# Daily Developer Insights
+
+> Practical developer tutorials and build logs by Rajesh Biswas, a Full-Stack, Mobile & Cloud Systems Developer from Barishal, Bangladesh. Topics: Flutter/Dart, Next.js, Supabase/PostgreSQL, Firebase, n8n automation, cloud infrastructure, mobile app development, and AI tooling for developers. Articles include step-by-step solutions with code, tips and tricks, common pitfalls, and decision rules.
+
+## Key pages
+
+- [Home](https://www.dailydeveloperinsights.tech/): Latest developer tutorials
+- [Blog](https://www.dailydeveloperinsights.tech/blog): All articles
+- [About](https://www.dailydeveloperinsights.tech/about): About Rajesh Biswas and editorial policy
+- [Sitemap](https://www.dailydeveloperinsights.tech/sitemap.xml): Full article index
+
+## Author
+
+Rajesh Biswas — Head of IT at Bosmogram and BU ISSF, Founder of TrickApps. Builds with Flutter, Next.js, Supabase, and n8n automation.
