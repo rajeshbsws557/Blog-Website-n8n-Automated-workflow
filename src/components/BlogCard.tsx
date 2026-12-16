@@ -59,7 +59,7 @@ export function BlogCard({ post, index }: BlogCardProps) {
               <span className="text-xs text-muted">{formattedDate}</span>
             </div>
 
-            <h3 className="text-lg font-bold text-foreground mb-2 line-clamp-2 group-hover:text-accent transition-colors">
+            <h3 className="text-lg font-bold text-foreground mb-2 line-clamp-3 group-hover:text-accent transition-colors">
               {post.title}
             </h3>
 
@@ -67,16 +67,6 @@ export function BlogCard({ post, index }: BlogCardProps) {
               {excerpt}
             </p>
 
-            <div className="flex items-center text-accent text-sm font-medium">
-              Read more
-              <motion.span
-                className="ml-1 inline-block"
-                initial={{ x: 0 }}
-                whileHover={{ x: 4 }}
-              >
-                →
-              </motion.span>
-            </div>
           </div>
         </div>
       </Link>
