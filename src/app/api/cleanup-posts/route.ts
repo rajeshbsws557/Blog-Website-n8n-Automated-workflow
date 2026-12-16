@@ -24,20 +24,23 @@ function cleanContent(md: string): { text: string; bio: boolean; anecdote: boole
   let bio = false;
   let anecdote = false;
 
-  // Remove fabricated author bio section (heading variants) to end of article
-  const bioRe =
-    /\n#{0,4}\s*\**\s*Author Bio[\s\S]*$/i;
-  if (/Avi Kravitz/i.test(text)) {
-    if (bioRe.test(text)) {
-      text = text.replace(bioRe, "\n");
-      bio = true;
-    } else {
-      // Bio without heading: cut from first Avi mention's paragraph start
-      const idx = text.search(/Avi Kravitz/i);
-      const start = text.lastIndexOf("\n\n", idx);
-      text = text.slice(0, start > 0 ? start : idx) + "\n";
-      bio = true;
-    }
+  // Cut fabricated author/persona tail blocks (multiple invented personas found)
+  const tailMarkers = [
+    /\n#{0,4}\s*\**\s*Author Bio\b/i,
+    /\n#{0,4}\s*\**\s*About the [Aa]uthor\b/,
+    /\n\*?Questions\? Reach out/i,
+    /\n[-*]\s*Contact:\s*\[/i,
+    /\n>\s*[A-Z][a-z]+ [A-Z][a-z'’]+ is an? (?:Principal|Senior|Lead|Staff)\b/,
+    /\n#{0,4}\s*\**\s*(?:Avi Kravitz|Roy Bergman|Jamie O)/i,
+  ];
+  let cut = -1;
+  for (const re of tailMarkers) {
+    const m = text.search(re);
+    if (m > text.length * 0.4 && (cut === -1 || m < cut)) cut = m;
+  }
+  if (cut > 0) {
+    text = text.slice(0, cut) + "\n";
+    bio = true;
   }
 
   // Strip fabricated first-person anecdote sections with explicit headings
@@ -48,10 +51,13 @@ function cleanContent(md: string): { text: string; bio: boolean; anecdote: boole
     anecdote = true;
   }
 
-  // Remove any remaining standalone Avi/Kravitz lines
+  // Remove remaining persona/composite lines anywhere
   text = text
     .split("\n")
-    .filter((line) => !/Avi Kravitz|Kravitz/i.test(line))
+    .filter(
+      (line) =>
+        !/akravitz|avikravitz|roybergman|jamieoneil|composite anonymized|composite incidents/i.test(line)
+    )
     .join("\n");
 
   text = text.replace(/\n{3,}/g, "\n\n").trimEnd() + "\n\n" + NEW_BIO + "\n";
@@ -141,7 +147,7 @@ export async function POST(request: NextRequest) {
       if (p.image_url) imgCounts.set(p.image_url, (imgCounts.get(p.image_url) || 0) + 1);
     }
     const targets = posts
-      .filter((p) => !p.image_url || (imgCounts.get(p.image_url) || 0) > 1)
+      .filter((p) => !(p.image_url || "").includes("/blog-images/"))
       .slice(0, limit);
     const results: Array<{ slug: string; ok: boolean; error?: string }> = [];
     for (const p of targets) {
@@ -180,7 +186,7 @@ export async function POST(request: NextRequest) {
       }
     }
     const remaining = posts.filter(
-      (p) => !p.image_url || (imgCounts.get(p.image_url) || 0) > 1
+      (p) => !(p.image_url || "").includes("/blog-images/")
     ).length;
     return NextResponse.json({
       attempted: results.length,
