@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { NewsletterForm } from "@/components/NewsletterForm";
 
 export function Hero() {
   return (
@@ -14,7 +13,7 @@ export function Hero() {
       <div className="absolute top-20 left-1/4 w-72 h-72 bg-accent/10 rounded-full blur-3xl hero-orb-1" />
       <div className="absolute bottom-10 right-1/4 w-96 h-96 bg-accent-secondary/10 rounded-full blur-3xl hero-orb-2" />
 
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-20 md:py-28">
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -60,19 +59,6 @@ export function Hero() {
             >
               Search Topics
             </Link>
-          </motion.div>
-
-          {/* Newsletter subscription */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.5 }}
-            className="mt-12 max-w-md mx-auto"
-          >
-            <p className="text-sm text-muted mb-3">
-              Get the latest insights delivered to your inbox
-            </p>
-            <NewsletterForm />
           </motion.div>
 
           {/* 
