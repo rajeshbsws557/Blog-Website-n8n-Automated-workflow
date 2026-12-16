@@ -25,7 +25,7 @@ export function Navbar() {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ type: "spring", stiffness: 100, damping: 20 }}
-      className="sticky top-0 z-50 border-b border-border/50 backdrop-blur-xl bg-background/70"
+      className="sticky top-0 z-50 border-b border-border/50 backdrop-blur-xl bg-background/90"
     >
       <nav className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         {/* Logo */}
@@ -38,7 +38,7 @@ export function Navbar() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo.png" alt="Daily Developer Insights logo" className="w-8 h-8 rounded-lg" />
           </motion.div>
-          <span className="text-lg font-bold gradient-text">Daily Developer Insights</span>
+          <span className="text-base sm:text-lg font-bold gradient-text whitespace-nowrap">Daily Developer Insights</span>
         </Link>
 
         {/* Desktop Nav */}
