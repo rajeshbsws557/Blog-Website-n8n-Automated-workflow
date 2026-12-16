@@ -152,7 +152,8 @@ export async function POST(request: NextRequest) {
     const results: Array<{ slug: string; ok: boolean; error?: string }> = [];
     for (const p of targets) {
       try {
-        const prompt = `Eye-catching editorial illustration for a developer blog article titled "${p.title}". Modern tech illustration, vibrant gradient colors, clean composition, no text, no words, no letters.`;
+        const safeTitle = p.title.replace(/hacker|backdoor|malware|exploit|attack|breach|steal|weapon/gi, "security");
+        const prompt = `Eye-catching editorial illustration about ${safeTitle}. Modern software technology concept art, vibrant gradient colors, clean composition, abstract digital shapes, no text, no words, no letters, no people.`;
         const form = new FormData();
         form.append("prompt", prompt);
         form.append("width", "1216");
