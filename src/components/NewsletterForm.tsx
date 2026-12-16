@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useRef, useEffect, useState } from "react";
+import { useActionState, useRef, useEffect, useState, useId } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { subscribeAction, type SubscribeResult } from "@/app/actions";
 
@@ -11,6 +11,7 @@ export function NewsletterForm() {
   );
   const formRef = useRef<HTMLFormElement>(null);
   const [showSuccess, setShowSuccess] = useState(false);
+  const emailId = useId();
 
   useEffect(() => {
     if (state?.success) {
@@ -82,9 +83,9 @@ export function NewsletterForm() {
               <div className="relative group">
                 <div className="absolute -inset-0.5 rounded-xl bg-gradient-to-r from-accent/20 to-accent-secondary/20 opacity-0 group-focus-within:opacity-100 transition-opacity duration-300 blur-sm" />
 
-                <div className="relative flex">
+                <div className="relative flex flex-col sm:flex-row gap-2 sm:gap-0">
                   {/* Email icon */}
-                  <div className="flex items-center pl-3.5 pr-1 bg-card border border-r-0 border-border/60 rounded-l-lg">
+                  <div className="hidden sm:flex items-center pl-3.5 pr-1 bg-card border border-r-0 border-border/60 rounded-l-lg">
                     <svg
                       className="w-4.5 h-4.5 text-muted group-focus-within:text-accent transition-colors duration-200"
                       fill="none"
@@ -100,13 +101,18 @@ export function NewsletterForm() {
                     </svg>
                   </div>
 
+                  <label htmlFor={emailId} className="sr-only">
+                    Email address
+                  </label>
                   <input
+                    id={emailId}
                     type="email"
+                    aria-label="Email address"
                     name="email"
                     required
                     placeholder="you@example.com"
                     disabled={isPending}
-                    className="flex-1 min-w-0 px-3 py-2.5 text-sm bg-card border border-x-0 border-border/60 text-foreground placeholder:text-muted/60 focus:outline-none disabled:opacity-50 transition-colors"
+                    className="flex-1 min-w-0 w-full px-3 py-2.5 text-sm bg-card border border-border/60 sm:border-x-0 rounded-lg sm:rounded-none text-foreground placeholder:text-muted/60 focus:outline-none disabled:opacity-50 transition-colors"
                   />
 
                   <motion.button
@@ -114,7 +120,7 @@ export function NewsletterForm() {
                     disabled={isPending}
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.97 }}
-                    className="px-4 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-accent to-accent-secondary rounded-r-lg hover:shadow-lg hover:shadow-accent/20 disabled:opacity-50 transition-all duration-200 whitespace-nowrap cursor-pointer"
+                    className="w-full sm:w-auto px-4 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-accent to-accent-secondary rounded-lg sm:rounded-l-none sm:rounded-r-lg hover:shadow-lg hover:shadow-accent/20 disabled:opacity-50 transition-all duration-200 whitespace-nowrap cursor-pointer"
                   >
                     {isPending ? (
                       <motion.span
