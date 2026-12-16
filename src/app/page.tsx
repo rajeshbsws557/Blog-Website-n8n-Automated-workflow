@@ -4,7 +4,7 @@ import { Hero } from "@/components/Hero";
 import { BlogFeed } from "@/components/BlogFeed";
 import { LatestPosts } from "@/components/LatestPosts";
 
-const SITE_URL = "https://dailydeveloperinsights.tech";
+const SITE_URL = "https://www.dailydeveloperinsights.tech";
 const POSTS_PER_PAGE = 6;
 
 // Revalidate every 5 minutes for ISR
