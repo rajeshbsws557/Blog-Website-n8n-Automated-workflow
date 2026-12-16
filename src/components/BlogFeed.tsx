@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import type { Post } from "@/lib/types";
 import { BlogCard } from "./BlogCard";
-import { AdUnit } from "@/components/AdUnit";
 
 type PostListItem = Omit<Post, "content_markdown"> & { content_markdown?: string };
 
@@ -36,36 +35,6 @@ export function BlogFeed({ posts, currentPage, totalPages }: BlogFeedProps) {
           {posts.map((post, index) => (
             <>
               <BlogCard key={post.id} post={post} index={index} />
-              {/* Ad Placement: After every 3 blog cards */}
-              {/* Insert an Ad Card that blends with the grid design */}
-              {(index + 1) % 3 === 0 && index !== posts.length - 1 && (
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.5 }}
-                  className="col-span-1 md:col-span-2 lg:col-span-3 my-4"
-                >
-                  {/* Ad Card - Styled to blend with blog cards but clearly marked */}
-                  <div className="relative overflow-hidden rounded-2xl border border-dashed border-border/70 bg-card/50 p-6">
-                    {/* Ad Label */}
-                    <div className="absolute top-3 left-1/2 -translate-x-1/2">
-                      <span className="text-[10px] uppercase tracking-wider text-muted/70 font-medium px-2 py-1 rounded-full bg-background/80 border border-border/50">
-                        Advertisement
-                      </span>
-                    </div>
-                    {/* Ad Unit */}
-                    {/* TODO: Insert your AdSense ad slot ID below. Format: responsive */}
-                    <div className="mt-6">
-                      <AdUnit
-                        slot={`YOUR_FEED_AD_SLOT_ID_${Math.floor((index + 1) / 3)}`} // Replace with your AdSense ad slot ID
-                        format="responsive"
-                        className="min-h-[250px] flex items-center justify-center"
-                      />
-                    </div>
-                  </div>
-                </motion.div>
-              )}
             </>
           ))}
         </div>
@@ -94,30 +63,51 @@ export function BlogFeed({ posts, currentPage, totalPages }: BlogFeedProps) {
           {currentPage > 1 && (
             <Link
               href={`/?page=${currentPage - 1}`}
-              className="px-4 py-2 rounded-lg border border-border text-sm font-medium text-muted hover:text-foreground hover:border-accent/30 transition-all"
+              className="min-h-11 px-4 py-2 rounded-lg border border-border text-sm font-medium text-muted hover:text-foreground hover:border-accent/30 transition-all flex items-center"
             >
               ← Previous
             </Link>
           )}
 
-          {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
-            <Link
-              key={p}
-              href={`/?page=${p}`}
-              className={`w-10 h-10 rounded-lg flex items-center justify-center text-sm font-medium transition-all ${
-                p === currentPage
-                  ? "bg-accent text-white"
-                  : "border border-border text-muted hover:text-foreground hover:border-accent/30"
-              }`}
-            >
-              {p}
-            </Link>
-          ))}
+          {Array.from({ length: totalPages }, (_, i) => i + 1)
+            .filter(
+              (p) =>
+                p === 1 || p === totalPages || Math.abs(p - currentPage) <= 1
+            )
+            .reduce<(number | "...")[]>((acc, p, i, arr) => {
+              if (i > 0 && p - (arr[i - 1] as number) > 1) acc.push("...");
+              acc.push(p);
+              return acc;
+            }, [])
+            .map((p, i) =>
+              p === "..." ? (
+                <span
+                  key={`ellipsis-${i}`}
+                  className="min-w-11 h-11 flex items-center justify-center text-sm text-muted"
+                  aria-hidden="true"
+                >
+                  …
+                </span>
+              ) : (
+                <Link
+                  key={p}
+                  href={`/?page=${p}`}
+                  aria-current={p === currentPage ? "page" : undefined}
+                  className={`min-w-11 h-11 px-2 rounded-lg flex items-center justify-center text-sm font-medium transition-all ${
+                    p === currentPage
+                      ? "bg-accent text-white"
+                      : "border border-border text-muted hover:text-foreground hover:border-accent/30"
+                  }`}
+                >
+                  {p}
+                </Link>
+              )
+            )}
 
           {currentPage < totalPages && (
             <Link
               href={`/?page=${currentPage + 1}`}
-              className="px-4 py-2 rounded-lg border border-border text-sm font-medium text-muted hover:text-foreground hover:border-accent/30 transition-all"
+              className="min-h-11 px-4 py-2 rounded-lg border border-border text-sm font-medium text-muted hover:text-foreground hover:border-accent/30 transition-all flex items-center"
             >
               Next →
             </Link>
