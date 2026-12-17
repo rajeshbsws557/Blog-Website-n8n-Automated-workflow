@@ -3,6 +3,9 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { createHash, timingSafeEqual } from "crypto";
 
 // Muse daily writer publish endpoint (added 2026-12-16).
+// Accepts imageBase64 (webp/jpeg/png, max ~6 MB decoded) and uploads it to
+// the public blog-images bucket before inserting, so the writer needs no
+// separate set-image/cleanup endpoint. imageUrl still works as a fallback.
 // Auth: x-cleanup-token header whose SHA-256 must match the hash below.
 const TOKEN_HASH =
   "32854bf1c65e7d791887a4356f2a39d1fe192a6a556146f53dc0020ed8d163cf";
@@ -20,7 +23,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   const body = await request.json().catch(() => ({}));
-  const { title, slug, metaDescription, markdownContent, imageUrl, publish } = body;
+  const { title, slug, metaDescription, markdownContent, imageUrl, imageBase64, diagramBase64, publish } = body;
   if (!title || !slug || !markdownContent) {
     return NextResponse.json(
       { error: "title, slug, markdownContent required" },
@@ -42,12 +45,38 @@ export async function POST(request: NextRequest) {
   if (existing) {
     return NextResponse.json({ error: "slug already exists" }, { status: 409 });
   }
+  let finalImageUrl: string | null = imageUrl || null;
+  if (imageBase64) {
+    const bytes = Buffer.from(String(imageBase64), "base64");
+    if (bytes.length === 0 || bytes.length > 6 * 1024 * 1024) {
+      return NextResponse.json({ error: "imageBase64 empty or over 6 MB" }, { status: 400 });
+    }
+    // Sniff the real format from magic bytes; never trust a declared type.
+    let ext = "";
+    let contentType = "";
+    if (bytes.length > 12 && bytes.toString("ascii", 0, 4) === "RIFF" && bytes.toString("ascii", 8, 12) === "WEBP") {
+      ext = "webp"; contentType = "image/webp";
+    } else if (bytes[0] === 0xff && bytes[1] === 0xd8) {
+      ext = "jpg"; contentType = "image/jpeg";
+    } else if (bytes[0] === 0x89 && bytes.toString("ascii", 1, 4) === "PNG") {
+      ext = "png"; contentType = "image/png";
+    } else {
+      return NextResponse.json({ error: "imageBase64 must be webp, jpeg or png" }, { status: 400 });
+    }
+    const path = `${cleanSlug}.${ext}`;
+    const { error: upErr } = await supabase.storage
+      .from("blog-images")
+      .upload(path, bytes, { contentType, upsert: true });
+    if (upErr) {
+      return NextResponse.json({ error: `image upload failed: ${upErr.message}` }, { status: 500 });
+    }
+    const { data: pub } = supabase.storage.from("blog-images").getPublicUrl(path);
+    finalImageUrl = pub.publicUrl;
+  }
   let finalMarkdown = String(markdownContent);
   if (diagramBase64) {
     const dBytes = Buffer.from(String(diagramBase64), "base64");
-    if (dBytes.length === 0 || dBytes.length > 6 * 1024 * 1024) {
-      return NextResponse.json({ error: "diagramBase64 empty or over 6 MB" }, { status: 400 });
-    }
+    if (dBytes.length === 0 || dBytes.length > 6 * 1024 * 1024) return NextResponse.json({ error: "diagramBase64 empty or over 6 MB" }, { status: 400 });
     let dExt = ""; let dType = "";
     if (dBytes.length > 12 && dBytes.toString("ascii", 0, 4) === "RIFF" && dBytes.toString("ascii", 8, 12) === "WEBP") { dExt = "webp"; dType = "image/webp"; }
     else if (dBytes[0] === 0xff && dBytes[1] === 0xd8) { dExt = "jpg"; dType = "image/jpeg"; }
@@ -66,11 +95,11 @@ export async function POST(request: NextRequest) {
       slug: cleanSlug,
       meta_description: metaDescription || null,
       content_markdown: finalMarkdown,
-      image_url: imageUrl || null,
+      image_url: finalImageUrl,
       is_published: publish !== false,
       published_at: publish !== false ? new Date().toISOString() : null,
     })
-    .select("id, slug, is_published")
+    .select("id, slug, is_published, image_url")
     .single();
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 500 });
