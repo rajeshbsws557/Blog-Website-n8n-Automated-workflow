@@ -211,5 +211,24 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: true, slug, url: pub.publicUrl });
   }
 
+  if (mode === "archive-action") {
+    const deleteSlugs: string[] = Array.isArray(body.deleteSlugs) ? body.deleteSlugs.map(String) : [];
+    const unpublishSlugs: string[] = Array.isArray(body.unpublishSlugs) ? body.unpublishSlugs.map(String) : [];
+    let deleted = 0; let unpublished = 0; const errors: string[] = [];
+    for (let i = 0; i < deleteSlugs.length; i += 50) {
+      const chunk = deleteSlugs.slice(i, i + 50);
+      const { data, error } = await supabase.from("posts").delete().in("slug", chunk).select("slug");
+      if (error) errors.push(error.message); else deleted += data?.length || 0;
+    }
+    for (let i = 0; i < unpublishSlugs.length; i += 50) {
+      const chunk = unpublishSlugs.slice(i, i + 50);
+      const { data, error } = await supabase.from("posts").update({ is_published: false }).in("slug", chunk).select("slug");
+      if (error) errors.push(error.message); else unpublished += data?.length || 0;
+    }
+    const { count } = await supabase.from("posts").select("*", { count: "exact", head: true });
+    const { count: pubCount } = await supabase.from("posts").select("*", { count: "exact", head: true }).eq("is_published", true);
+    return NextResponse.json({ ok: errors.length === 0, deleted, unpublished, totalRemaining: count, publishedRemaining: pubCount, errors });
+  }
+
   return NextResponse.json({ error: "Unknown mode" }, { status: 400 });
 }
