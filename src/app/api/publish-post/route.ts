@@ -23,8 +23,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   const body = await request.json().catch(() => ({}));
-  const { title, slug, metaDescription, markdownContent, imageUrl, imageBase64, diagramBase64, publish } = body;
-  if (!title || !slug || !markdownContent) {
+  const { title, slug, metaDescription, markdownContent, imageUrl, imageBase64, diagramBase64, publish, updateSlug } = body;
+  if (!markdownContent || (!updateSlug && (!title || !slug))) {
     return NextResponse.json(
       { error: "title, slug, markdownContent required" },
       { status: 400 }
@@ -37,13 +37,9 @@ export async function POST(request: NextRequest) {
     .replace(/^-|-$/g, "")
     .slice(0, 200);
   const supabase = createAdminClient();
-  const { data: existing } = await supabase
-    .from("posts")
-    .select("id")
-    .eq("slug", cleanSlug)
-    .maybeSingle();
-  if (existing) {
-    return NextResponse.json({ error: "slug already exists" }, { status: 409 });
+  if (!updateSlug) {
+    const { data: existing } = await supabase.from("posts").select("id").eq("slug", cleanSlug).maybeSingle();
+    if (existing) return NextResponse.json({ error: "slug already exists" }, { status: 409 });
   }
   let finalImageUrl: string | null = imageUrl || null;
   if (imageBase64) {
@@ -87,6 +83,11 @@ export async function POST(request: NextRequest) {
     if (dErr) return NextResponse.json({ error: `diagram upload failed: ${dErr.message}` }, { status: 500 });
     const { data: dPub } = supabase.storage.from("blog-images").getPublicUrl(dPath);
     finalMarkdown = finalMarkdown.split("{{DIAGRAM_IMAGE}}").join(dPub.publicUrl);
+  }
+  if (updateSlug) {
+    const { data: upd, error: updErr } = await supabase.from("posts").update({ content_markdown: finalMarkdown }).eq("slug", cleanSlug).select("id, slug, is_published, image_url").single();
+    if (updErr) return NextResponse.json({ error: updErr.message }, { status: 500 });
+    return NextResponse.json({ ok: true, post: upd, updated: true });
   }
   const { data, error } = await supabase
     .from("posts")
