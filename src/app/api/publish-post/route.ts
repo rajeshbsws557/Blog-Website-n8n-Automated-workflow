@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { rateLimited, payloadTooLarge } from "@/lib/rate-limit";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createHash, timingSafeEqual } from "crypto";
 
@@ -19,6 +20,8 @@ function authorized(request: NextRequest): boolean {
 }
 
 export async function POST(request: NextRequest) {
+  if (payloadTooLarge(request, 20971520)) return NextResponse.json({ error: "Payload too large" }, { status: 413 });
+  if (rateLimited(request, "publish", 10)) return NextResponse.json({ error: "Too many requests" }, { status: 429 });
   if (!authorized(request)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
