@@ -57,16 +57,13 @@ export async function subscribeAction(
     if (error) {
       // Supabase unique-violation code
       if (error.code === "23505") {
-        return {
-          success: false,
-          error: "You're already subscribed! 🎉",
-        };
+        return { success: true, message: "Thanks — please check your inbox." };
       }
       console.error("Subscribe error:", error);
       return { success: false, error: "Something went wrong. Please try again." };
     }
 
-    return { success: true, message: "Welcome aboard! 🚀 Check your inbox soon." };
+    return { success: true, message: "Thanks — please check your inbox." };
   } catch (err) {
     console.error("Unexpected subscribe error:", err);
     return { success: false, error: "Something went wrong. Please try again." };
