@@ -8,11 +8,7 @@ const nextConfig: NextConfig = {
         hostname: "sgyfmndjvpyfazzwoavf.supabase.co",
         pathname: "/storage/v1/object/public/**",
       },
-      {
-        // Allow any external image host (ImageBB, Unsplash, etc.)
-        protocol: "https",
-        hostname: "**",
-      },
+      { protocol: "https", hostname: "i.ibb.co" },
     ],
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 60 * 60 * 24 * 30, // 30 days
@@ -54,9 +50,9 @@ const nextConfig: NextConfig = {
               "default-src 'self'",
               "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://adservice.google.com https://www.googletagmanager.com https://tpc.googlesyndication.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google",
               "style-src 'self' 'unsafe-inline'",
-              "img-src 'self' data: blob: https:",
+              "img-src 'self' data: blob: https://sgyfmndjvpyfazzwoavf.supabase.co https://i.ibb.co https://pagead2.googlesyndication.com https://*.doubleclick.net https://*.google.com",
               "font-src 'self' https://fonts.gstatic.com",
-              "connect-src 'self' https://sgyfmndjvpyfazzwoavf.supabase.co https://*.supabase.co https://pagead2.googlesyndication.com https://*.google.com https://*.googleapis.com https://*.doubleclick.net",
+              "connect-src 'self' https://sgyfmndjvpyfazzwoavf.supabase.co https://pagead2.googlesyndication.com https://*.google.com https://*.googleapis.com https://*.doubleclick.net",
               "frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://pagead2.googlesyndication.com",
               "frame-ancestors 'self'",
               "base-uri 'self'",
