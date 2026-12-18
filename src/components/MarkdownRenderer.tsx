@@ -4,6 +4,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
 import rehypeRaw from "rehype-raw";
+import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import type { Components } from "react-markdown";
 import { BlogImage } from "@/components/BlogImage";
 
@@ -46,7 +47,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
     <div className="prose-blog">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeHighlight, rehypeRaw]}
+        rehypePlugins={[rehypeRaw, [rehypeSanitize, { ...defaultSchema, attributes: { ...defaultSchema.attributes, code: [...(defaultSchema.attributes?.code || []), ["className", /^language-./, "hljs"]], span: [...(defaultSchema.attributes?.span || []), ["className", /^hljs/]] } }], rehypeHighlight]}
         components={components}
       >
         {content}
