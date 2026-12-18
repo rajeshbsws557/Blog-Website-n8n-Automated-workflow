@@ -2,9 +2,18 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { isAdminEmail } from "@/lib/admin-auth";
+
+async function requireAdmin() {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user || !isAdminEmail(user.email)) throw new Error("Unauthorized");
+  return supabase;
+}
 
 // ─── Analytics: track a page view ───────────────────────────────
 export async function trackPageView(pageSlug: string) {
+  if (!pageSlug || pageSlug.length > 200 || !/^[a-z0-9\/-]+$/i.test(pageSlug)) return;
   const supabase = await createClient();
 
   // Insert analytics event
@@ -22,7 +31,7 @@ export async function trackPageView(pageSlug: string) {
 // ─── Dashboard data fetchers ────────────────────────────────────
 
 export async function getDashboardData() {
-  const supabase = await createClient();
+  const supabase = await requireAdmin();
 
   // Total subscribers
   const { count: subscriberCount } = await supabase
@@ -101,7 +110,7 @@ export async function getDashboardData() {
 // ─── Subscriber management ──────────────────────────────────────
 
 export async function getSubscribers(page: number = 1, perPage: number = 20) {
-  const supabase = await createClient();
+  const supabase = await requireAdmin();
 
   const from = (page - 1) * perPage;
   const to = from + perPage - 1;
@@ -122,6 +131,7 @@ export async function getSubscribers(page: number = 1, perPage: number = 20) {
 }
 
 export async function deleteSubscriber(id: string) {
+  await requireAdmin();
   const admin = createAdminClient();
 
   const { error } = await admin.from("subscribers").delete().eq("id", id);
