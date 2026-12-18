@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { isAdminEmail } from "@/lib/admin-auth";
 
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
@@ -31,7 +32,7 @@ export async function updateSession(request: NextRequest) {
 
   // Protect /admin routes (except /admin/login)
   if (
-    !user &&
+    (!user || !isAdminEmail(user.email)) &&
     request.nextUrl.pathname.startsWith("/admin") &&
     !request.nextUrl.pathname.startsWith("/admin/login")
   ) {
@@ -41,7 +42,7 @@ export async function updateSession(request: NextRequest) {
   }
 
   // Redirect logged-in users away from login page
-  if (user && request.nextUrl.pathname === "/admin/login") {
+  if (user && isAdminEmail(user.email) && request.nextUrl.pathname === "/admin/login") {
     const url = request.nextUrl.clone();
     url.pathname = "/admin";
     return NextResponse.redirect(url);
