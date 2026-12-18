@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { rateLimited, payloadTooLarge } from "@/lib/rate-limit";
 import { timingSafeEqual } from "crypto";
 
 /**
@@ -20,6 +21,8 @@ function safeCompare(a: string, b: string): boolean {
 }
 
 export async function POST(request: NextRequest) {
+  if (payloadTooLarge(request, 65536)) return NextResponse.json({ error: "Payload too large" }, { status: 413 });
+  if (rateLimited(request, "genimg", 30)) return NextResponse.json({ error: "Too many requests" }, { status: 429 });
   const apiKey = request.headers.get("x-n8n-api-key") || "";
   const expectedKey = process.env.N8N_API_SECRET || "";
   if (!expectedKey || !apiKey || !safeCompare(apiKey, expectedKey)) {
