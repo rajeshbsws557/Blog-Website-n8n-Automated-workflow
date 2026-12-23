@@ -17,38 +17,55 @@
   --font-mono: var(--font-geist-mono);
 }
 
-/* ── Light Mode (soft off-white) ── */
+/* ── Light Mode (soft sage paper — easy on the eyes, WCAG AA text) ── */
 :root {
-  --bg: #f4f5f7;
-  --fg: #18181b;
-  --card: #ffffff;
-  --card-hover: #f0f0f3;
-  --border: #e4e4e7;
-  --muted: #52525b;
-  --accent: #0891b2;
-  --accent-light: #06b6d4;
-  --accent-secondary: #7c3aed;
+  color-scheme: light;
+  --bg: #edf4ec;
+  --fg: #1c2b21;
+  --card: #f7fbf4;
+  --card-hover: #e7f1e3;
+  --border: #bfd4ba;
+  --muted: #3d5242;
+  --accent: #166534;
+  --accent-light: #147a38;
+  --accent-secondary: #0d6b63;
 
-  --prose-heading-1: #18181b;
-  --prose-heading-2: #27272a;
-  --prose-heading-3: #3f3f46;
-  --prose-body: #3f3f46;
-  --prose-border: #e4e4e7;
-  --prose-inline-code-bg: #e8e8ed;
-  --prose-inline-code-text: #0891b2;
-  --prose-blockquote-bg: rgba(124, 58, 237, 0.06);
-  --prose-table-header-bg: #f4f4f5;
-  --prose-table-header-text: #27272a;
-  --prose-table-cell-text: #3f3f46;
-  --scrollbar-thumb: #d4d4d8;
-  --scrollbar-track: #f4f5f7;
-  --skeleton-from: #e4e4e7;
-  --skeleton-via: #f0f0f3;
-  --grid-line: rgba(212, 212, 216, 0.4);
+  --prose-heading-1: #16241b;
+  --prose-heading-2: #1e3327;
+  --prose-heading-3: #2c4636;
+  --prose-body: #2f4236;
+  --prose-border: #bfd4ba;
+  --prose-inline-code-bg: #dcead8;
+  --prose-inline-code-text: #14532d;
+  --prose-blockquote-bg: rgba(22, 101, 52, 0.07);
+  --prose-table-header-bg: #e0eddc;
+  --prose-table-header-text: #1e3327;
+  --prose-table-cell-text: #2f4236;
+  --scrollbar-thumb: #a9c3a4;
+  --scrollbar-track: #edf4ec;
+  --skeleton-from: #dbe8d7;
+  --skeleton-via: #eef5ea;
+  --grid-line: rgba(120, 160, 120, 0.32);
+
+  --code-bg: #e3ede1;
+  --code-border: #bfd4ba;
+  --code-text: #1c2b21;
+  --code-copy-text: #14532d;
+  --code-copy-bg: rgba(22, 101, 52, 0.08);
+  --code-copy-border: rgba(22, 101, 52, 0.28);
+  --code-copy-hover: rgba(22, 101, 52, 0.15);
+  --glow-accent: rgba(22, 101, 52, 0.16);
+  --glow-secondary: rgba(13, 107, 99, 0.16);
+  --gradient-from: #166534;
+  --gradient-mid: #0d6b63;
+  --selection-bg: rgba(34, 139, 74, 0.28);
+  --aurora-1: rgba(34, 139, 74, 0.16);
+  --aurora-2: rgba(13, 107, 99, 0.14);
 }
 
 /* ── Dark Mode (existing colors preserved) ── */
 .dark {
+  color-scheme: dark;
   --bg: #0a0a0f;
   --fg: #e4e4e7;
   --card: #111118;
@@ -75,6 +92,21 @@
   --skeleton-from: #111118;
   --skeleton-via: #1a1a24;
   --grid-line: rgba(39, 39, 42, 0.3);
+
+  --code-bg: #111118;
+  --code-border: #27272a;
+  --code-text: #e4e4e7;
+  --code-copy-text: #d4d4d8;
+  --code-copy-bg: rgba(255, 255, 255, 0.06);
+  --code-copy-border: rgba(255, 255, 255, 0.14);
+  --code-copy-hover: rgba(255, 255, 255, 0.12);
+  --glow-accent: rgba(6, 182, 212, 0.15);
+  --glow-secondary: rgba(139, 92, 246, 0.15);
+  --gradient-from: #06b6d4;
+  --gradient-mid: #8b5cf6;
+  --selection-bg: rgba(6, 182, 212, 0.35);
+  --aurora-1: rgba(6, 182, 212, 0.16);
+  --aurora-2: rgba(139, 92, 246, 0.16);
 }
 
 * {
@@ -173,13 +205,13 @@ body {
 }
 
 .prose-blog pre {
-  background: #111118 !important;
-  border: 1px solid #27272a;
+  background: var(--code-bg) !important;
+  border: 1px solid var(--code-border);
   border-radius: 0.75rem;
   padding: 1.25rem;
   margin: 1.5rem 0;
   overflow-x: auto;
-  color: #e4e4e7;
+  color: var(--code-text);
 }
 
 .prose-blog code {
@@ -234,11 +266,11 @@ body {
 
 /* Glow effects */
 .glow-cyan {
-  box-shadow: 0 0 20px rgba(6, 182, 212, 0.15);
+  box-shadow: 0 0 20px var(--glow-accent);
 }
 
 .glow-violet {
-  box-shadow: 0 0 20px rgba(139, 92, 246, 0.15);
+  box-shadow: 0 0 20px var(--glow-secondary);
 }
 
 /* Grid background effect */
@@ -251,7 +283,7 @@ body {
 
 /* Gradient text */
 .gradient-text {
-  background: linear-gradient(135deg, #06b6d4, #8b5cf6, #06b6d4);
+  background: linear-gradient(135deg, var(--gradient-from), var(--gradient-mid), var(--gradient-from));
   background-size: 200% 200%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -299,7 +331,7 @@ body {
 /* ── Reading experience (2026-12-23 refresh, CSS only, no heavy deps) ── */
 html { scroll-behavior: smooth; }
 .prose-blog h2, .prose-blog h3, .prose-blog h4 { scroll-margin-top: 6rem; }
-::selection { background: rgba(6, 182, 212, 0.35); }
+::selection { background: var(--selection-bg); }
 a:focus-visible, button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -346,13 +378,13 @@ a:focus-visible, button:focus-visible {
   position: absolute; top: 0.625rem; right: 0.625rem;
   font-size: 0.75rem; font-weight: 500; line-height: 1;
   padding: 0.45rem 0.7rem; border-radius: 0.5rem; cursor: pointer;
-  color: #d4d4d8; background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--code-copy-text); background: var(--code-copy-bg);
+  border: 1px solid var(--code-copy-border);
   opacity: 0; transition: opacity 0.2s ease, background 0.2s ease;
 }
 .prose-blog pre.code-block:hover .code-copy-btn,
 .code-copy-btn:focus-visible { opacity: 1; }
-.code-copy-btn:hover { background: rgba(255, 255, 255, 0.12); }
+.code-copy-btn:hover { background: var(--code-copy-hover); }
 @media (hover: none) { .code-copy-btn { opacity: 0.85; } }
 
 /* Subtle reveal (class added by JS only; content visible without JS) */
@@ -363,8 +395,8 @@ a:focus-visible, button:focus-visible {
 .hero-aurora {
   position: absolute; inset: -20% -10% auto -10%; height: 420px;
   background:
-    radial-gradient(38% 60% at 30% 40%, rgba(6, 182, 212, 0.16), transparent 70%),
-    radial-gradient(34% 55% at 70% 30%, rgba(139, 92, 246, 0.16), transparent 70%);
+    radial-gradient(38% 60% at 30% 40%, var(--aurora-1), transparent 70%),
+    radial-gradient(34% 55% at 70% 30%, var(--aurora-2), transparent 70%);
   filter: blur(10px); pointer-events: none;
   animation: aurora-drift 14s ease-in-out infinite alternate;
 }
@@ -378,3 +410,44 @@ a:focus-visible, button:focus-visible {
   .reveal { opacity: 1; transform: none; transition: none; }
   .hero-aurora, .hero-orb-1, .hero-orb-2, .gradient-text, .skeleton { animation: none; }
 }
+
+/* Light-mode syntax colours on soft green-grey code blocks (all AA on #e3ede1) */
+html:not(.dark) .prose-blog .hljs { color: var(--code-text); background: transparent; }
+html:not(.dark) .prose-blog .hljs-comment,
+html:not(.dark) .prose-blog .hljs-code,
+html:not(.dark) .prose-blog .hljs-formula { color: #3d5242; font-style: italic; }
+html:not(.dark) .prose-blog .hljs-keyword,
+html:not(.dark) .prose-blog .hljs-doctag,
+html:not(.dark) .prose-blog .hljs-template-tag,
+html:not(.dark) .prose-blog .hljs-template-variable,
+html:not(.dark) .prose-blog .hljs-type,
+html:not(.dark) .prose-blog .hljs-variable.language_ { color: #a4133c; }
+html:not(.dark) .prose-blog .hljs-title,
+html:not(.dark) .prose-blog .hljs-title.class_,
+html:not(.dark) .prose-blog .hljs-title.function_ { color: #5b21b6; }
+html:not(.dark) .prose-blog .hljs-attr,
+html:not(.dark) .prose-blog .hljs-attribute,
+html:not(.dark) .prose-blog .hljs-literal,
+html:not(.dark) .prose-blog .hljs-meta,
+html:not(.dark) .prose-blog .hljs-number,
+html:not(.dark) .prose-blog .hljs-variable,
+html:not(.dark) .prose-blog .hljs-selector-attr,
+html:not(.dark) .prose-blog .hljs-selector-class,
+html:not(.dark) .prose-blog .hljs-selector-id,
+html:not(.dark) .prose-blog .hljs-section { color: #8a4b00; }
+html:not(.dark) .prose-blog .hljs-string,
+html:not(.dark) .prose-blog .hljs-meta .hljs-string,
+html:not(.dark) .prose-blog .hljs-name,
+html:not(.dark) .prose-blog .hljs-quote,
+html:not(.dark) .prose-blog .hljs-selector-tag,
+html:not(.dark) .prose-blog .hljs-selector-pseudo { color: #0b5d2a; }
+html:not(.dark) .prose-blog .hljs-regexp { color: #9d174d; }
+html:not(.dark) .prose-blog .hljs-built_in,
+html:not(.dark) .prose-blog .hljs-symbol { color: #0f5e63; }
+html:not(.dark) .prose-blog .hljs-subst,
+html:not(.dark) .prose-blog .hljs-operator,
+html:not(.dark) .prose-blog .hljs-punctuation { color: #2f4236; }
+html:not(.dark) .prose-blog .hljs-addition { color: #14532d; background: rgba(22, 101, 52, 0.14); }
+html:not(.dark) .prose-blog .hljs-deletion { color: #8f1030; background: rgba(164, 19, 60, 0.1); }
+html:not(.dark) .prose-blog .hljs-emphasis { font-style: italic; }
+html:not(.dark) .prose-blog .hljs-strong { font-weight: 700; }
