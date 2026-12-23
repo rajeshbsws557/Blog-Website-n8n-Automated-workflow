@@ -46,7 +46,7 @@ export function BlogCard({ post, index }: BlogCardProps) {
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-card via-card/40 to-transparent" />
             </div>
           )}
 
