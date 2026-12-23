@@ -6,6 +6,7 @@ import type { Post } from "@/lib/types";
 import { BlogImage } from "@/components/BlogImage";
 import { MarkdownRenderer } from "./MarkdownRenderer";
 import { AdUnit } from "@/components/AdUnit";
+import { ArticleEnhancements } from "@/components/ArticleEnhancements";
 
 interface BlogPostContentProps {
   post: Post;
@@ -30,6 +31,7 @@ export function BlogPostContent({ post }: BlogPostContentProps) {
 
   return (
     <article className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+      <ArticleEnhancements />
       {/* Back button */}
       <motion.div
         initial={{ opacity: 0, x: -20 }}
@@ -61,7 +63,7 @@ export function BlogPostContent({ post }: BlogPostContentProps) {
           <span className="text-sm text-muted">{readingTime} min read</span>
         </div>
 
-        <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight mb-6">
+        <h1 className="text-3xl md:text-[2.75rem] font-bold tracking-tight leading-tight mb-6">
           {post.title}
         </h1>
 
