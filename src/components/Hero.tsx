@@ -8,6 +8,7 @@ export function Hero() {
     <section className="relative overflow-hidden">
       {/* Background grid effect */}
       <div className="absolute inset-0 bg-grid opacity-40" />
+      <div className="hero-aurora" aria-hidden="true" />
 
       {/* Gradient orbs — CSS-only animation (no JS repaints) */}
       <div className="absolute top-20 left-1/4 w-72 h-72 bg-accent/10 rounded-full blur-3xl hero-orb-1" />
